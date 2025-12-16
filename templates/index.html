@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediksi Nilai Matematika</title>
+</head>
+<body>
+    <h2>Prediksi Nilai Matematika Siswa</h2>
+
+    <form action="/predict" method="post">
+        Gender:
+        <select name="gender">
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+        </select><br><br>
+
+        Race/Ethnicity:
+        <select name="race_ethnicity">
+            <option value="group A">Group A</option>
+            <option value="group B">Group B</option>
+            <option value="group C">Group C</option>
+            <option value="group D">Group D</option>
+            <option value="group E">Group E</option>
+        </select><br><br>
+
+        Parental Education:
+        <select name="parental_level_of_education">
+            <option value="some high school">Some High School</option>
+            <option value="high school">High School</option>
+            <option value="associate's degree">Associate</option>
+            <option value="bachelor's degree">Bachelor</option>
+            <option value="master's degree">Master</option>
+        </select><br><br>
+
+        Lunch:
+        <select name="lunch">
+            <option value="standard">Standard</option>
+            <option value="free/reduced">Free/Reduced</option>
+        </select><br><br>
+
+        Test Preparation:
+        <select name="test preparation course">
+            <option value="none">None</option>
+            <option value="completed">Completed</option>
+        </select><br><br>
+
+        Reading Score:
+        <input type="number" name="reading_score" required><br><br>
+
+        Writing Score:
+        <input type="number" name="writing_score" required><br><br>
+
+        <button type="submit">Prediksi</button>
+    </form>
+
+    {% if prediction %}
+        <h3>Prediksi Nilai Matematika: {{ prediction }}</h3>
+    {% endif %}
+</body>
+</html>
